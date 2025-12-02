@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SorterAI - Smart Waste Sorter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>SorterAI</h1>
+    <p class="subtitle">AI-Powered Waste Classification</p>
+
+    <div class="preview-box" id="preview-box">
+        <span class="placeholder-text" id="placeholder">No Image Selected</span>
+        <img id="image-preview" src="" alt="Preview">
+        <video id="camera-stream" autoplay playsinline></video>
+    </div>
+
+    <div class="button-group">
+        <button class="btn-outline" onclick="triggerUpload()">📁 Upload</button>
+        <button class="btn-outline" onclick="startCamera()">📷 Camera</button>
+        <button class="btn-outline" id="capture-btn" onclick="capturePhoto()">🔴 Capture</button>
+    </div>
+
+    <input type="file" id="file-input" accept="image/*" onchange="handleFileSelect(event)">
+
+    <button class="btn-primary" id="sort-btn" onclick="predictWaste()">Sort Waste</button>
+
+    <div id="result-area">
+        <div class="result-title">Detected Category</div>
+        <div class="result-class" id="result-text">--</div>
+        <div class="result-confidence" id="confidence-text">--% Confidence</div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
